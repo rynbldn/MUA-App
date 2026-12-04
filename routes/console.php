@@ -23,13 +23,28 @@ Artisan::command('pemilik:atur {username} {--nama=Pemilik}', function (string $u
 })->purpose('Buat akun Pemilik atau reset password-nya');
 
 Artisan::command('backup:bersihkan', function () {
+    $kode = 0;
     foreach (Backup::tujuan() as $disk) {
-        $hari = (int) config("backup.masa_simpan_hari.{$disk}");
-        Backup::file($disk)
-            ->skip(1) // backup terbaru tidak pernah dihapus
-            ->filter(fn (array $f) => $f['waktu']->lt(now()->subDays($hari)))
-            ->each(fn (array $f) => Storage::disk($disk)->delete(Backup::FOLDER.'/'.$f['nama']));
+        $hari = config("backup.masa_simpan_hari.{$disk}");
+        if (! is_numeric($hari)) {
+            $this->warn("Masa simpan untuk disk {$disk} belum diatur di config/backup.php; disk ini dilewati.");
+
+            continue;
+        }
+
+        try {
+            Backup::file($disk)
+                ->skip(1) // backup terbaru tidak pernah dihapus
+                ->filter(fn (array $f) => $f['waktu']->lt(now()->subDays((int) $hari)))
+                ->each(fn (array $f) => Storage::disk($disk)->delete(Backup::FOLDER.'/'.$f['nama']));
+        } catch (Throwable $e) {
+            report($e);
+            $this->error("Pembersihan {$disk} gagal: {$e->getMessage()}");
+            $kode = 1;
+        }
     }
+
+    return $kode;
 })->purpose('Hapus backup lama sesuai masa simpan tiap tujuan');
 
 Artisan::command('backup:coba-drive', function () {
@@ -66,6 +81,7 @@ Artisan::command('backup:coba-drive', function () {
 
     if ($this->call('backup:run', ['--only-to-disk' => 'google', '--disable-notifications' => true]) !== 0) {
         $this->error('Backup ke Google Drive gagal. Lihat pesan di atas.');
+        $this->line('Pastikan folder GOOGLE_DRIVE_FOLDER_ID milik akun Google yang memberi refresh token dan ruang Google Drive-nya masih cukup.');
 
         return 1;
     }

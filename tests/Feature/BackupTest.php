@@ -163,6 +163,34 @@ class BackupTest extends TestCase
         Storage::disk('local')->assertMissing($lama);
     }
 
+    public function test_pembersihan_tetap_membersihkan_vps_kalau_drive_error(): void
+    {
+        $this->aturPengaturan(['backup.backup.destination.disks' => ['google', 'local']]);
+        $this->driveGagal();
+        $lama = $this->backupBerumur('local', 31);
+        $this->backupBerumur('local', 0);
+
+        $this->artisan('backup:bersihkan')
+            ->expectsOutputToContain('Pembersihan google gagal')
+            ->assertFailed();
+
+        Storage::disk('local')->assertMissing($lama);
+    }
+
+    public function test_pembersihan_melewati_disk_tanpa_masa_simpan(): void
+    {
+        Storage::fake('cadangan');
+        $this->aturPengaturan(['backup.backup.destination.disks' => ['local', 'cadangan']]);
+        $lama = $this->backupBerumur('cadangan', 400);
+        $this->backupBerumur('cadangan', 0);
+
+        $this->artisan('backup:bersihkan')
+            ->expectsOutputToContain('Masa simpan untuk disk cadangan belum diatur')
+            ->assertSuccessful();
+
+        Storage::disk('cadangan')->assertExists($lama);
+    }
+
     public function test_jadwal_pembersihan_0130_dan_backup_0200(): void
     {
         $this->artisan('schedule:list')
