@@ -12,6 +12,7 @@ class PengaturanUsaha extends Model
 {
     public static function sekarang(): self
     {
-        return static::query()->firstOrCreate([]);
+        // Isi default di sini juga: model baru tidak membaca default kolom dari database.
+        return static::query()->firstOrCreate([], ['nama_usaha' => 'MUA']);
     }
 }

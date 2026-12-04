@@ -24,6 +24,11 @@
         .cap { position: absolute; top: 90px; right: 24px; transform: rotate(-12deg); border: 3px solid {{ $booking->batal() ? '#dc2626' : '#059669' }}; color: {{ $booking->batal() ? '#dc2626' : '#059669' }}; font-size: 26px; font-weight: bold; padding: 2px 14px; border-radius: 8px; opacity: .85; }
         .kotak { background: #fafaf9; border-radius: 10px; padding: 10px 12px; margin-top: 14px; }
         .tombol { display: block; margin: 0 auto 24px; max-width: 560px; text-align: center; background: #e11d48; color: #fff; text-decoration: none; padding: 12px; border-radius: 12px; font-weight: bold; font-family: system-ui, sans-serif; font-size: 14px; }
+        .rinci { display: none; }
+        @if (! $pdf)
+        /* Layar HP sempit: kolom Harga dan Orang pindah ke bawah nama Layanan. */
+        @media (max-width: 420px) { .lebar { width: 0; padding: 0; font-size: 0; } .rinci { display: block; } .jumlah { white-space: nowrap; padding-left: 12px; } }
+        @endif
     </style>
 </head>
 <body>
@@ -56,9 +61,9 @@
     </div>
 
     <table style="margin-top:14px">
-        <tr><th>Layanan</th><th class="kanan">Harga</th><th class="kanan">Orang</th><th class="kanan">Jumlah</th></tr>
+        <tr><th>Layanan</th><th class="kanan lebar">Harga</th><th class="kanan lebar">Orang</th><th class="kanan">Jumlah</th></tr>
         @foreach ($booking->layanan as $l)
-            <tr><td>{{ $l->nama_layanan }}</td><td class="kanan">{{ rupiah($l->harga) }}</td><td class="kanan">{{ $l->jumlah_orang }}</td><td class="kanan">{{ rupiah($l->subtotal()) }}</td></tr>
+            <tr><td>{{ $l->nama_layanan }}<div class="abu kecil rinci">{{ rupiah($l->harga) }} × {{ $l->jumlah_orang }} orang</div></td><td class="kanan lebar">{{ rupiah($l->harga) }}</td><td class="kanan lebar">{{ $l->jumlah_orang }}</td><td class="kanan jumlah">{{ rupiah($l->subtotal()) }}</td></tr>
         @endforeach
         @if ($booking->biaya_transport)<tr><td colspan="3">Transport</td><td class="kanan">{{ rupiah($booking->biaya_transport) }}</td></tr>@endif
         @if ($booking->diskon)<tr><td colspan="3">Diskon</td><td class="kanan">−{{ rupiah($booking->diskon) }}</td></tr>@endif

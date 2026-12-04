@@ -5,7 +5,8 @@ use Carbon\CarbonInterface;
 if (! function_exists('rupiah')) {
     function rupiah(int|float|null $nominal): string
     {
-        return 'Rp'.number_format((int) $nominal, 0, ',', '.');
+        // Minus di depan "Rp" (−Rp39.125.000), bukan "Rp-39.125.000".
+        return ($nominal < 0 ? '−' : '').'Rp'.number_format(abs((int) $nominal), 0, ',', '.');
     }
 }
 

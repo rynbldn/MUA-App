@@ -12,7 +12,7 @@
     @if ($layanan->exists)
         <form method="post" action="{{ route('layanan.destroy', $layanan) }}" class="px-5 pt-2" onsubmit="return confirm('Hapus Layanan ini? Booking lama tidak terpengaruh.')">
             @csrf @method('delete')
-            <button class="w-full py-2 text-sm text-red-600">Hapus Layanan</button>
+            <button class="min-h-11 w-full rounded-xl text-sm text-red-600 hover:bg-red-50">Hapus Layanan</button>
         </form>
     @endif
 </x-layouts.app>

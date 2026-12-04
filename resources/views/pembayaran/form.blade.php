@@ -19,9 +19,9 @@
                 :min="$pertama ? $booking->minimalDp() : 1" :max="$sisa" :value="$pertama ? $booking->minimalDp() : $sisa" required />
             <div class="grid grid-cols-2 gap-2 text-sm">
                 @if ($pertama)
-                    <button type="button" onclick="this.form.nominal.value={{ $booking->minimalDp() }}" class="rounded-lg py-2 ring-1 ring-stone-200">DP 50%</button>
+                    <button type="button" onclick="this.form.nominal.value={{ $booking->minimalDp() }}" class="min-h-11 rounded-lg ring-1 ring-stone-200 hover:bg-stone-50">DP 50%</button>
                 @endif
-                <button type="button" onclick="this.form.nominal.value={{ $sisa }}" class="rounded-lg py-2 ring-1 ring-stone-200">Lunas</button>
+                <button type="button" onclick="this.form.nominal.value={{ $sisa }}" class="min-h-11 rounded-lg ring-1 ring-stone-200 hover:bg-stone-50">Lunas</button>
             </div>
             <x-field label="Tanggal diterima" name="tanggal" type="date" :value="today()->toDateString()" :max="today()->toDateString()" required />
             <label class="block">
@@ -34,7 +34,7 @@
             </label>
             <label class="block">
                 <span class="text-sm font-medium text-stone-700">Bukti transfer (opsional)</span>
-                <input type="file" name="bukti" accept="image/*" class="mt-1 block w-full text-sm">
+                <x-pilih-file name="bukti" accept="image/*" />
             </label>
             <x-field label="Catatan" name="catatan" />
             <x-tombol>Simpan Pembayaran</x-tombol>

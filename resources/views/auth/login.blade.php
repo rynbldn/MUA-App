@@ -11,16 +11,16 @@
     <main class="flex min-h-dvh items-center justify-center bg-gradient-to-b from-rose-50 via-white to-amber-50 px-5 py-10">
         <div class="w-full max-w-sm">
             @if ($usaha->logo)
-                <img src="{{ Storage::url($usaha->logo) }}" alt="" class="mx-auto mb-6 size-16 rounded-full object-cover ring-4 ring-white shadow">
+                <img src="{{ Storage::url($usaha->logo) }}" alt="" class="mx-auto mb-6 size-16 rounded-full object-cover ring-4 ring-white">
             @else
-                <div class="mx-auto mb-6 flex size-16 items-center justify-center rounded-full bg-rose-100 text-2xl font-semibold text-rose-700 ring-4 ring-white shadow">
+                <div class="mx-auto mb-6 flex size-16 items-center justify-center rounded-full bg-rose-100 text-2xl font-semibold text-rose-700 ring-4 ring-white">
                     {{ mb_substr($usaha->nama_usaha, 0, 1) }}
                 </div>
             @endif
             <h1 class="text-center text-2xl font-semibold text-stone-800">{{ $usaha->nama_usaha }}</h1>
             <p class="mt-1 text-center text-sm text-stone-500">Masuk untuk mengelola Booking</p>
 
-            <form method="post" action="{{ route('login') }}" class="mt-8 space-y-4 rounded-2xl bg-white p-6 shadow-lg shadow-rose-100 ring-1 ring-stone-100">
+            <form method="post" action="{{ route('login') }}" class="mt-8 space-y-4 rounded-2xl bg-white p-6 ring-1 ring-stone-100">
                 @csrf
                 @error('username')
                     <p class="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{{ $message }}</p>
@@ -43,8 +43,9 @@
                     Masuk
                 </button>
             </form>
-            <p class="mt-6 text-center text-xs text-stone-400">Lupa password? Minta reset ke pengelola aplikasi.</p>
+            <p class="mt-6 text-center text-xs text-stone-500">Lupa password? Minta reset ke pengelola aplikasi.</p>
         </div>
     </main>
+    @include('_data-uji')
 </body>
 </html>

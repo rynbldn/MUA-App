@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Middleware\DataUji;
+use Illuminate\Contracts\Auth\Middleware\AuthenticatesRequests;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -12,7 +14,9 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        $middleware->web(append: [DataUji::class]);
+        // Tukar database sebelum user dan route model binding dimuat.
+        $middleware->prependToPriorityList(AuthenticatesRequests::class, DataUji::class);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

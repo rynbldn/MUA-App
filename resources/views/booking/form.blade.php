@@ -37,7 +37,7 @@
             @else
                 <p class="rounded-xl bg-white p-3 text-sm ring-1 ring-stone-100">
                     {{ tanggal($booking->tanggal) }}, rias {{ $booking->mulaiRias()->format('H.i') }}–{{ $booking->jamSiap()->format('H.i') }}.
-                    <a href="{{ route('booking.pindah-jadwal', $booking) }}" class="text-rose-600 underline">Pindah Jadwal</a>
+                    <a href="{{ route('booking.pindah-jadwal', $booking) }}" class="text-stone-700 underline">Pindah Jadwal</a>
                 </p>
             @endif
             <x-field label="Lama perjalanan ke lokasi (menit)" name="lama_perjalanan_menit" type="number" inputmode="numeric" min="0"
@@ -63,7 +63,7 @@
                             <label class="text-xs text-stone-500">Orang
                                 <input type="number" inputmode="numeric" min="1" name="layanan[{{ $i }}][jumlah_orang]" value="{{ $item['jumlah_orang'] }}" class="{{ $kelasInput }}" data-jumlah required>
                             </label>
-                            <button type="button" class="mb-1 rounded-lg px-3 py-3 text-red-600" data-hapus-baris aria-label="Hapus baris">✕</button>
+                            <button type="button" class="mb-1 size-11 rounded-lg text-red-600 hover:bg-red-50" data-hapus-baris aria-label="Hapus baris">✕</button>
                         </div>
                     </div>
                 @endforeach
@@ -83,14 +83,14 @@
             <x-field label="Catatan" name="catatan" type="textarea" :value="$booking->catatan" />
         </section>
 
-        <div class="sticky bottom-20 rounded-2xl bg-stone-900 p-4 text-white shadow-lg">
-            <div class="flex items-center justify-between text-sm">
-                <span>Total</span><span class="text-lg font-semibold" data-total>Rp0</span>
+        {{-- Satu baris di layar >=360px supaya kolom yang sedang diisi tetap terlihat; di layar lebih sempit tombol turun ke bawah. --}}
+        <div class="sticky bottom-[calc(1rem+env(safe-area-inset-bottom))] flex flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl bg-stone-900 p-3 text-white shadow-lg">
+            <div class="min-w-0 flex-[1_1_10rem]">
+                <p class="text-xs text-stone-300">Total</p>
+                <p class="text-lg leading-6 font-semibold whitespace-nowrap tabular-nums" data-total>Rp0</p>
+                <p class="text-xs whitespace-nowrap text-stone-300">DP min. 50% <span data-dp>Rp0</span></p>
             </div>
-            <div class="flex items-center justify-between text-xs text-stone-300">
-                <span>DP minimal 50%</span><span data-dp>Rp0</span>
-            </div>
-            <button class="mt-3 w-full rounded-xl bg-rose-600 py-3 font-semibold">Simpan Booking</button>
+            <button class="min-h-11 flex-[1_0_auto] rounded-xl bg-rose-600 px-5 font-semibold hover:bg-rose-700 active:bg-rose-800">Simpan</button>
         </div>
     </form>
 </x-layouts.app>

@@ -10,7 +10,7 @@
                     <option value="{{ $k->id }}" @selected(old('kategori_pengeluaran_id', $pengeluaran->kategori_pengeluaran_id) == $k->id)>{{ $k->nama }}</option>
                 @endforeach
             </select>
-            <a href="{{ route('kategori-pengeluaran.index') }}" class="mt-1 block text-xs text-rose-600 underline">Atur kategori</a>
+            <a href="{{ route('kategori-pengeluaran.index') }}" class="mt-1 inline-flex min-h-11 items-center text-sm text-stone-700 underline">Atur kategori</a>
         </label>
         <x-field label="Nominal (Rp)" name="nominal" type="number" inputmode="numeric" min="1" :value="$pengeluaran->nominal" required />
         <x-field label="Catatan" name="catatan" :value="$pengeluaran->catatan" />
@@ -28,7 +28,7 @@
     @if ($pengeluaran->exists)
         <form method="post" action="{{ route('pengeluaran.destroy', $pengeluaran) }}" class="px-5 pt-2" onsubmit="return confirm('Hapus Pengeluaran ini?')">
             @csrf @method('delete')
-            <button class="w-full py-2 text-sm text-red-600">Hapus</button>
+            <button class="min-h-11 w-full rounded-xl text-sm text-red-600 hover:bg-red-50">Hapus</button>
         </form>
     @endif
 </x-layouts.app>

@@ -1,9 +1,9 @@
 <x-layouts.app judul="Pengaturan">
     <div class="space-y-6 px-5 pt-4">
-        <div class="divide-y divide-stone-100 rounded-2xl bg-white shadow-sm ring-1 ring-stone-100">
-            <a href="{{ route('layanan.index') }}" class="flex justify-between p-4"><span>Daftar Layanan dan harga</span><span class="text-stone-400">→</span></a>
-            <a href="{{ route('kategori-pengeluaran.index') }}" class="flex justify-between p-4"><span>Kategori Pengeluaran</span><span class="text-stone-400">→</span></a>
-            <a href="{{ route('backup.index') }}" class="flex justify-between p-4"><span>Backup data</span><span class="text-stone-400">→</span></a>
+        <div class="divide-y divide-stone-100 rounded-2xl bg-white ring-1 ring-stone-100">
+            <a href="{{ route('layanan.index') }}" class="flex justify-between p-4"><span>Daftar Layanan dan harga</span><span class="text-stone-500">→</span></a>
+            <a href="{{ route('kategori-pengeluaran.index') }}" class="flex justify-between p-4"><span>Kategori Pengeluaran</span><span class="text-stone-500">→</span></a>
+            <a href="{{ route('backup.index') }}" class="flex justify-between p-4"><span>Backup data</span><span class="text-stone-500">→</span></a>
         </div>
 
         <form method="post" action="{{ route('pengaturan.update') }}" enctype="multipart/form-data" class="space-y-4">
@@ -16,7 +16,7 @@
             <label class="block">
                 <span class="text-sm font-medium text-stone-700">Logo</span>
                 @if ($usaha->logo)<img src="{{ Storage::url($usaha->logo) }}" alt="" class="my-2 size-16 rounded-full object-cover">@endif
-                <input type="file" name="logo" accept="image/*" class="mt-1 block w-full text-sm">
+                <x-pilih-file name="logo" accept="image/*" kosong="Belum ada logo baru dipilih" />
             </label>
             <x-tombol>Simpan</x-tombol>
         </form>
