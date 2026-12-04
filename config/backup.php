@@ -166,7 +166,7 @@ return [
             /*
              * Determines whether to allow backups to continue when some targets fail instead of failing completely.
              */
-            'continue_on_failure' => false,
+            'continue_on_failure' => true,
         ],
 
         /*
@@ -310,6 +310,15 @@ return [
             ],
         ],
         */
+    ],
+
+    /*
+     * Masa simpan backup per disk tujuan, dalam hari. Dipakai perintah
+     * `backup:bersihkan` (pengganti `backup:clean`). Backup terbaru tidak pernah dihapus.
+     */
+    'masa_simpan_hari' => [
+        'local' => (int) env('BACKUP_MASA_SIMPAN_LOCAL', 30),
+        'google' => (int) env('BACKUP_MASA_SIMPAN_GOOGLE', 90),
     ],
 
     'cleanup' => [

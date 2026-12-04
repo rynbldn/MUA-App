@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\Backup;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Storage;
+use Throwable;
 
 class BackupController extends Controller
 {
@@ -22,12 +24,25 @@ class BackupController extends Controller
             ->sortByDesc('waktu')
             ->values();
 
-        return view('backup.index', compact('file'));
+        $terakhirVps = $file->first()['waktu'] ?? null;
+        $driveTerpasang = Backup::driveTerpasang();
+        $driveTerbaca = true;
+        $terakhirDrive = null;
+        if ($driveTerpasang) {
+            try {
+                $terakhirDrive = Backup::file('google')->first()['waktu'] ?? null;
+            } catch (Throwable $e) {
+                report($e);
+                $driveTerbaca = false;
+            }
+        }
+
+        return view('backup.index', compact('file', 'terakhirVps', 'driveTerpasang', 'driveTerbaca', 'terakhirDrive'));
     }
 
     public function store()
     {
-        $kode = Artisan::call('backup:run', ['--only-to-disk' => 'local']);
+        $kode = Artisan::call('backup:run');
 
         return back()->with($kode === 0 ? 'pesan' : 'peringatan', $kode === 0 ? 'Backup dibuat.' : 'Backup gagal: '.trim(Artisan::output()));
     }
